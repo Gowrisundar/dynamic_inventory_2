@@ -1,0 +1,9 @@
+---
+- name: banner configuration
+  hosts: webservers
+  become: true
+  tasks:
+    - name: place the banner
+      ansible.builtin.copy:
+        content: "Sun set down in east"
+        dest: /etc/motd.d/banner
